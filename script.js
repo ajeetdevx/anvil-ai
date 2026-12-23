@@ -1,0 +1,787 @@
+const iconPaths = {
+  home: '<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V10Z"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  message: '<path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.5-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h.01M12 11h.01M16 11h.01"/>',
+  sparkles: '<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 14 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14ZM5 3l.7 1.6L7.5 5.5l-1.8.7L5 8l-.7-1.8L2.5 5.5l1.8-.9L5 3Z"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2Z" transform="translate(-1 -1)"/>',
+  code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+  pen: '<path d="m15 5 4 4M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5v-12Z"/><path d="M4 16.5A2.5 2.5 0 0 1 6.5 14H20M8 7h7"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  translate: '<path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M13 21l5-12 5 12M14.5 18h7"/>',
+  summarize: '<path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+  layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 9h12"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',
+  moon: '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.6 8.6 0 1 0 11 11Z"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  trash: '<path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/>'
+};
+
+const tools = [
+  { id: 'chat', title: 'AI Chat', description: 'A thoughtful space to explore questions, ideas, and possibilities.', icon: 'message', tone: 'purple', detail: 'Explore a conversational workspace for your questions and ideas.' },
+  { id: 'writer', title: 'AI Writer', description: 'Shape a rough thought into clear, compelling words.', icon: 'pen', tone: 'blue', detail: 'Find your words, shape a draft, and bring your writing ideas into focus.' },
+  { id: 'coding', title: 'AI Coding', description: 'Plan, understand, and build your next great thing.', icon: 'code', tone: 'green', detail: 'A focused space for coding questions, problem-solving, and building.' },
+  { id: 'study', title: 'AI Study', description: 'Make room for curiosity and learn at your own pace.', icon: 'book', tone: 'orange', detail: 'Organize your learning and explore new topics, one question at a time.' },
+  { id: 'image', title: 'AI Image Generator', description: 'Turn the images in your imagination into a visual direction.', icon: 'image', tone: 'pink', detail: 'Explore a creative canvas for visual ideas and image generation.' },
+  { id: 'translator', title: 'AI Translator', description: 'Bring words and meaning closer, across languages.', icon: 'translate', tone: 'cyan', detail: 'A space for translating and understanding language across borders.' },
+  { id: 'summarizer', title: 'AI Summarizer', description: 'Find the signal and bring the important parts into focus.', icon: 'summarize', tone: 'violet', detail: 'Bring long ideas into focus with a dedicated summarizing workspace.' }
+];
+
+const appShell = document.querySelector('.app-shell');
+const sidebar = document.querySelector('#sidebar');
+const menuToggle = document.querySelector('#menu-toggle');
+const sidebarCollapseToggle = document.querySelector('#toggle-sidebar');
+const sidebarScrim = document.querySelector('#sidebar-scrim');
+const currentPage = document.querySelector('#current-page');
+const chatMessages = document.querySelector('#chat-messages');
+const chatWelcome = document.querySelector('#chat-welcome');
+const chatInput = document.querySelector('#chat-input');
+const chatLiveStatus = document.querySelector('#chat-live-status');
+const chatStorageNotice = document.querySelector('#chat-storage-notice');
+const chatHistoryList = document.querySelector('#chat-history-list');
+const chatHistoryPage = document.querySelector('#chat-history-page');
+const CHAT_STORAGE_KEY = 'anvil-chat-history-v1';
+const DEMO_REPLY = 'You are in ANVIL AI Demo Mode. This is a fixed preview response, not content generated by an AI model. Real AI responses will be available when an AI service is connected in a future phase.';
+let conversations = [];
+let currentConversationId = null;
+let chatStorageProblem = '';
+const transientConversationIds = new Set();
+const pendingResponses = new Map();
+const routeNames = {
+  home: 'Home', dashboard: 'Dashboard', tools: 'AI Tools',
+  history: 'History', settings: 'Settings'
+};
+
+function icon(name, className = '') {
+  return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.sparkles}</svg>`;
+}
+
+document.querySelectorAll('[data-icon]').forEach((element) => {
+  element.innerHTML = icon(element.dataset.icon);
+});
+document.querySelectorAll('.icon-button').forEach((button) => {
+  if (button.id === 'menu-toggle') button.innerHTML = icon('menu');
+  if (button.id === 'sidebar-close') button.innerHTML = icon('close');
+  if (button.id === 'new-chat-sidebar' || button.id === 'new-chat-top' || button.id === 'new-chat-history') {
+    button.innerHTML = `${icon('plus')}<span>${button.id === 'new-chat-sidebar' ? '' : 'New chat'}</span>`;
+  }
+  if (button.id === 'toggle-sidebar') button.innerHTML = icon('menu');
+  if (button.id === 'clear-chat') button.innerHTML = icon('trash');
+});
+document.querySelector('#send-message').innerHTML = icon('send');
+
+function toolCard(tool) {
+  return `<article class="tool-card">
+    <a class="tool-card-link" href="#tool-${tool.id}" aria-label="Open ${tool.title}">
+      <span class="tool-card-icon tone-${tool.tone}">${icon(tool.icon)}</span>
+      <span class="tool-card-arrow" aria-hidden="true">↗</span>
+      <span class="tool-card-tag">ANVIL TOOL</span>
+      <strong>${tool.title}</strong>
+      <span class="tool-card-description">${tool.description}</span>
+      <span class="tool-card-cta">Explore tool <span aria-hidden="true">→</span></span>
+    </a>
+  </article>`;
+}
+
+document.querySelectorAll('[data-tool-grid="dashboard"]').forEach((grid) => {
+  grid.innerHTML = tools.slice(0, 6).map(toolCard).join('');
+});
+document.querySelectorAll('[data-tool-grid="all"]').forEach((grid) => {
+  grid.innerHTML = tools.map(toolCard).join('');
+});
+document.querySelectorAll('[data-current-year]').forEach((element) => {
+  element.textContent = new Date().getFullYear();
+});
+const dateLabel = document.querySelector('.dashboard-intro .eyebrow');
+if (dateLabel) {
+  dateLabel.textContent = new Intl.DateTimeFormat(undefined, {
+    weekday: 'long', month: 'long', day: 'numeric'
+  }).format(new Date()).toUpperCase();
+}
+
+function getRoute() {
+  const hash = decodeURIComponent(window.location.hash.slice(1));
+  if (!hash) return 'home';
+  if (hash.startsWith('tool-') && tools.some((tool) => `tool-${tool.id}` === hash)) return hash;
+  if (['home', 'dashboard', 'tools', 'history', 'settings'].includes(hash)) return hash;
+  return 'home';
+}
+
+function renderRoute() {
+  const route = getRoute();
+  const viewName = route === 'tool-chat' ? 'chat' : route.startsWith('tool-') ? 'tool' : route;
+  document.querySelectorAll('[data-view]').forEach((view) => {
+    view.hidden = view.dataset.view !== viewName;
+  });
+  appShell.classList.toggle('is-home', viewName === 'home');
+  document.querySelectorAll('.nav-link').forEach((link) => {
+    const active = link.dataset.route === route ||
+      (route.startsWith('tool-') && link.dataset.route === 'tools') ||
+      (route === 'home' && link.dataset.route === 'home');
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+
+  if (route === 'tool-chat') {
+    currentPage.textContent = 'AI Chat';
+    renderChat();
+  } else if (route.startsWith('tool-')) {
+    const tool = tools.find((item) => `tool-${item.id}` === route);
+    document.querySelector('#detail-icon').innerHTML = icon(tool.icon);
+    document.querySelector('#detail-icon').className = `tool-detail-icon tone-${tool.tone}`;
+    document.querySelector('#detail-title').textContent = tool.title;
+    document.querySelector('#detail-description').textContent = tool.detail;
+    document.querySelector('#preview-label').textContent = tool.title.toUpperCase();
+    document.querySelector('#detail-empty-description').textContent =
+      `${tool.title} will be connected in a future phase. This preview does not generate AI responses or send your content anywhere.`;
+    currentPage.textContent = tool.title;
+  } else {
+    currentPage.textContent = routeNames[route] || 'Home';
+  }
+  renderConversationLists();
+  renderChatStorageNotice();
+  closeSidebar();
+}
+
+function openSidebar() {
+  sidebar.classList.add('is-open');
+  sidebarScrim.classList.add('is-visible');
+  menuToggle.setAttribute('aria-expanded', 'true');
+  document.body.classList.add('sidebar-open');
+}
+
+function closeSidebar() {
+  sidebar.classList.remove('is-open');
+  sidebarScrim.classList.remove('is-visible');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('sidebar-open');
+}
+
+menuToggle.addEventListener('click', () => {
+  if (window.matchMedia('(min-width: 801px)').matches) {
+    appShell.classList.remove('sidebar-collapsed');
+    sidebarCollapseToggle.setAttribute('aria-expanded', 'true');
+    sidebarCollapseToggle.setAttribute('aria-label', 'Collapse workspace sidebar');
+    sidebarCollapseToggle.title = 'Collapse workspace sidebar';
+    menuToggle.setAttribute('aria-label', 'Open navigation');
+    return;
+  }
+  if (sidebar.classList.contains('is-open')) closeSidebar();
+  else openSidebar();
+});
+sidebarCollapseToggle.addEventListener('click', () => {
+  const collapsed = appShell.classList.toggle('sidebar-collapsed');
+  sidebarCollapseToggle.setAttribute('aria-expanded', String(!collapsed));
+  sidebarCollapseToggle.setAttribute('aria-label', `${collapsed ? 'Expand' : 'Collapse'} workspace sidebar`);
+  sidebarCollapseToggle.title = `${collapsed ? 'Expand' : 'Collapse'} workspace sidebar`;
+  menuToggle.setAttribute('aria-label', collapsed ? 'Expand workspace sidebar' : 'Open navigation');
+});
+document.querySelector('#sidebar-close').addEventListener('click', closeSidebar);
+sidebarScrim.addEventListener('click', closeSidebar);
+window.addEventListener('hashchange', renderRoute);
+window.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeSidebar();
+});
+
+function readTheme() {
+  try {
+    return window.localStorage.getItem('anvil-theme') === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
+
+function setTheme(theme, persist = true) {
+  document.documentElement.dataset.theme = theme;
+  const nextTheme = theme === 'dark' ? 'light' : 'dark';
+  const themeToggle = document.querySelector('#theme-toggle');
+  themeToggle.innerHTML = icon(theme === 'dark' ? 'sun' : 'moon');
+  themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
+  themeToggle.title = `Switch to ${nextTheme} theme`;
+  document.querySelectorAll('[data-theme-choice]').forEach((button) => {
+    const selected = button.dataset.themeChoice === theme;
+    button.classList.toggle('selected', selected);
+    button.setAttribute('aria-pressed', String(selected));
+  });
+  if (persist) {
+    try {
+      window.localStorage.setItem('anvil-theme', theme);
+    } catch {
+      // Theme selection still works for the current page when storage is unavailable.
+    }
+  }
+}
+
+setTheme(readTheme(), false);
+document.querySelector('#theme-toggle').addEventListener('click', () => {
+  setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+});
+document.querySelectorAll('[data-theme-choice]').forEach((button) => {
+  button.addEventListener('click', () => setTheme(button.dataset.themeChoice));
+});
+
+function makeId() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  return `chat-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+function isValidConversation(value) {
+  return Boolean(value && typeof value.id === 'string' && typeof value.title === 'string' &&
+    typeof value.createdAt === 'string' && Number.isFinite(Date.parse(value.createdAt)) &&
+    typeof value.updatedAt === 'string' && Number.isFinite(Date.parse(value.updatedAt)) &&
+    Array.isArray(value.messages) && value.messages.every((message) =>
+      message && typeof message.id === 'string' &&
+      (message.role === 'user' || message.role === 'assistant') &&
+      typeof message.content === 'string' &&
+      typeof message.createdAt === 'string' && Number.isFinite(Date.parse(message.createdAt))));
+}
+
+function loadChatHistory() {
+  try {
+    const stored = window.localStorage.getItem(CHAT_STORAGE_KEY);
+    if (!stored) return;
+    const state = JSON.parse(stored);
+    if (!state || state.version !== 1 || !Array.isArray(state.conversations)) {
+      throw new Error('Saved chat history has an unsupported format.');
+    }
+    conversations = state.conversations.filter(isValidConversation);
+    if (conversations.length !== state.conversations.length) {
+      chatStorageProblem = 'Some saved conversations could not be read and were skipped.';
+    }
+    const savedActiveId = state.activeId;
+    currentConversationId = conversations.some((item) => item.id === savedActiveId)
+      ? savedActiveId
+      : conversations[0]?.id || null;
+  } catch {
+    conversations = [];
+    currentConversationId = null;
+    chatStorageProblem = 'Saved chats could not be loaded. You can continue, but previous history may be unavailable.';
+  }
+}
+
+function persistChatHistory() {
+  try {
+    window.localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify({
+      version: 1,
+      activeId: transientConversationIds.has(currentConversationId) ? null : currentConversationId,
+      conversations: conversations.filter((item) => !transientConversationIds.has(item.id))
+    }));
+    chatStorageProblem = '';
+  } catch {
+    chatStorageProblem = 'This chat could not be saved in browser storage. It will remain available until you leave this page.';
+  }
+  renderChatStorageNotice();
+}
+
+function renderChatStorageNotice() {
+  if (!chatStorageNotice) return;
+  chatStorageNotice.textContent = chatStorageProblem;
+  chatStorageNotice.hidden = !chatStorageProblem;
+}
+
+function newConversation() {
+  if (transientConversationIds.has(currentConversationId)) {
+    conversations = conversations.filter((item) => item.id !== currentConversationId);
+    transientConversationIds.delete(currentConversationId);
+  }
+  resetComposer();
+  const now = new Date().toISOString();
+  const conversation = {
+    id: makeId(),
+    title: 'New chat',
+    createdAt: now,
+    updatedAt: now,
+    messages: []
+  };
+  conversations.unshift(conversation);
+  currentConversationId = conversation.id;
+  persistChatHistory();
+  renderConversationLists();
+  if (getRoute() === 'tool-chat') renderChat();
+  else {
+    window.location.hash = '#tool-chat';
+    renderRoute();
+  }
+}
+
+function getCurrentConversation() {
+  return conversations.find((item) => item.id === currentConversationId) || null;
+}
+
+function getSortedConversations() {
+  return conversations.filter((item) => !transientConversationIds.has(item.id))
+    .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
+}
+
+function formatRelativeDate(value) {
+  const date = new Date(value);
+  const today = new Date();
+  if (date.toDateString() === today.toDateString()) {
+    return new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(date);
+  }
+  const yesterday = new Date(today);
+  yesterday.setDate(today.getDate() - 1);
+  if (date.toDateString() === yesterday.toDateString()) return 'Yesterday';
+  return new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(date);
+}
+
+function createHistoryItem(conversation, pageList = false) {
+  const row = document.createElement('div');
+  row.className = pageList ? 'history-page-item' : 'chat-history-item';
+  if (conversation.id === currentConversationId) row.classList.add('is-current');
+
+  const openButton = document.createElement('button');
+  openButton.type = 'button';
+  openButton.className = pageList ? 'history-page-open' : 'chat-history-open';
+  openButton.dataset.openConversation = conversation.id;
+  openButton.setAttribute('aria-label', `Open chat: ${conversation.title}`);
+  if (conversation.id === currentConversationId) openButton.setAttribute('aria-current', 'true');
+
+  if (pageList) {
+    const marker = document.createElement('span');
+    marker.className = 'history-page-marker';
+    marker.innerHTML = icon('message');
+    const textGroup = document.createElement('span');
+    textGroup.className = 'history-page-copy';
+    const title = document.createElement('strong');
+    title.textContent = conversation.title;
+    const preview = document.createElement('small');
+    const lastMessage = conversation.messages.at(-1);
+    preview.textContent = lastMessage ? lastMessage.content : 'No messages yet';
+    textGroup.append(title, preview);
+    const date = document.createElement('time');
+    date.className = 'history-page-date';
+    date.dateTime = conversation.updatedAt;
+    date.textContent = formatRelativeDate(conversation.updatedAt);
+    openButton.append(marker, textGroup, date);
+  } else {
+    const title = document.createElement('span');
+    title.className = 'chat-history-title';
+    title.textContent = conversation.title;
+    const date = document.createElement('time');
+    date.className = 'chat-history-date';
+    date.dateTime = conversation.updatedAt;
+    date.textContent = formatRelativeDate(conversation.updatedAt);
+    openButton.append(title, date);
+  }
+
+  const deleteButton = document.createElement('button');
+  deleteButton.type = 'button';
+  deleteButton.className = pageList ? 'history-page-delete' : 'chat-history-delete';
+  deleteButton.dataset.deleteConversation = conversation.id;
+  deleteButton.setAttribute('aria-label', `Delete chat: ${conversation.title}`);
+  deleteButton.title = 'Delete chat';
+  deleteButton.innerHTML = icon('trash');
+  row.append(openButton, deleteButton);
+  return row;
+}
+
+function renderConversationLists() {
+  if (!chatHistoryList || !chatHistoryPage) return;
+  const sorted = getSortedConversations();
+  chatHistoryList.replaceChildren();
+  if (sorted.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'chat-history-empty';
+    empty.textContent = 'Your chats will appear here';
+    chatHistoryList.append(empty);
+  } else {
+    sorted.slice(0, 7).forEach((conversation) => {
+      chatHistoryList.append(createHistoryItem(conversation));
+    });
+  }
+
+  chatHistoryPage.replaceChildren();
+  if (sorted.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state history-empty';
+    const glyph = document.createElement('span');
+    glyph.className = 'empty-icon large-empty-icon';
+    glyph.innerHTML = icon('message');
+    const heading = document.createElement('h3');
+    heading.textContent = 'No conversations yet';
+    const description = document.createElement('p');
+    description.textContent = 'Start a chat and your conversations will be saved here on this device.';
+    const link = document.createElement('a');
+    link.className = 'button button-outline';
+    link.href = '#tool-chat';
+    link.textContent = 'Start a new chat →';
+    empty.append(glyph, heading, description, link);
+    chatHistoryPage.append(empty);
+  } else {
+    sorted.forEach((conversation) => {
+      chatHistoryPage.append(createHistoryItem(conversation, true));
+    });
+  }
+}
+
+function openConversation(id) {
+  if (!conversations.some((item) => item.id === id)) return;
+  if (currentConversationId !== id) resetComposer();
+  currentConversationId = id;
+  persistChatHistory();
+  renderConversationLists();
+  if (getRoute() !== 'tool-chat') {
+    window.location.hash = '#tool-chat';
+  }
+  renderRoute();
+}
+
+function cancelPendingResponse(id) {
+  const pending = pendingResponses.get(id);
+  if (!pending) return;
+  window.clearTimeout(pending.timeoutId);
+  window.clearInterval(pending.intervalId);
+  pendingResponses.delete(id);
+}
+
+function deleteConversation(id) {
+  const wasCurrent = id === currentConversationId;
+  if (wasCurrent) resetComposer();
+  cancelPendingResponse(id);
+  conversations = conversations.filter((item) => item.id !== id);
+  transientConversationIds.delete(id);
+  if (wasCurrent) {
+    currentConversationId = getSortedConversations()[0]?.id || null;
+    if (!currentConversationId) {
+      const now = new Date().toISOString();
+      const fresh = { id: makeId(), title: 'New chat', createdAt: now, updatedAt: now, messages: [] };
+      conversations.push(fresh);
+      currentConversationId = fresh.id;
+      transientConversationIds.add(fresh.id);
+    }
+  }
+  persistChatHistory();
+  renderConversationLists();
+  if (getRoute() === 'tool-chat') renderChat();
+  setChatStatus('Chat deleted.');
+}
+
+function clearCurrentConversation() {
+  const conversation = getCurrentConversation();
+  if (!conversation) return;
+  if (conversation.messages.length === 0 && !pendingResponses.has(conversation.id)) {
+    setChatStatus('This conversation is already empty.');
+    return;
+  }
+  cancelPendingResponse(conversation.id);
+  conversation.messages = [];
+  conversation.title = 'New chat';
+  conversation.updatedAt = new Date().toISOString();
+  persistChatHistory();
+  renderConversationLists();
+  renderChat();
+  setChatStatus('Conversation cleared.');
+}
+
+function setChatStatus(message) {
+  chatLiveStatus.textContent = message;
+}
+
+function resetComposer() {
+  chatInput.value = '';
+  chatInput.style.height = 'auto';
+  document.querySelector('#composer-count').textContent = '0 / 5000';
+}
+
+function createMessageElement(message) {
+  const row = document.createElement('article');
+  row.className = `chat-message-row ${message.role === 'user' ? 'is-user' : 'is-assistant'}`;
+  row.dataset.messageId = message.id;
+
+  const avatar = document.createElement('span');
+  avatar.className = `chat-message-avatar ${message.role === 'user' ? 'user-avatar' : 'assistant-avatar'}`;
+  if (message.role === 'user') avatar.textContent = 'A';
+  else {
+    const image = document.createElement('img');
+    image.src = 'assets/anvil-mark.svg';
+    image.alt = '';
+    image.width = 25;
+    image.height = 25;
+    avatar.append(image);
+  }
+
+  const body = document.createElement('div');
+  body.className = 'chat-message-body';
+  const meta = document.createElement('div');
+  meta.className = 'chat-message-meta';
+  const author = document.createElement('strong');
+  author.textContent = message.role === 'user' ? 'YOU' : 'ANVIL AI · DEMO';
+  const timestamp = document.createElement('time');
+  timestamp.dateTime = message.createdAt;
+  timestamp.textContent = new Intl.DateTimeFormat(undefined, {
+    hour: 'numeric', minute: '2-digit'
+  }).format(new Date(message.createdAt));
+  meta.append(author, timestamp);
+
+  const bubble = document.createElement('div');
+  bubble.className = `chat-message-bubble ${message.role === 'assistant' ? 'demo-message-bubble' : ''}`;
+  const content = document.createElement('p');
+  content.className = 'chat-message-content';
+  content.textContent = message.content;
+  bubble.append(content);
+  body.append(meta, bubble);
+
+  const actions = document.createElement('div');
+  actions.className = 'chat-message-actions';
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'icon-button copy-message-button';
+  copy.dataset.copyMessage = message.id;
+  copy.setAttribute('aria-label', 'Copy message');
+  copy.title = 'Copy message';
+  copy.innerHTML = icon('copy');
+  actions.append(copy);
+  body.append(actions);
+  row.append(avatar, body);
+  return { row, content };
+}
+
+function appendTypingIndicator(container) {
+  const row = document.createElement('div');
+  row.className = 'chat-message-row is-assistant pending-message';
+  const avatar = document.createElement('span');
+  avatar.className = 'chat-message-avatar assistant-avatar';
+  const image = document.createElement('img');
+  image.src = 'assets/anvil-mark.svg';
+  image.alt = '';
+  image.width = 25;
+  image.height = 25;
+  avatar.append(image);
+  const body = document.createElement('div');
+  body.className = 'chat-message-body';
+  const meta = document.createElement('div');
+  meta.className = 'chat-message-meta';
+  const label = document.createElement('strong');
+  label.textContent = 'ANVIL AI · DEMO';
+  meta.append(label);
+  const bubble = document.createElement('div');
+  bubble.className = 'chat-message-bubble demo-message-bubble typing-bubble';
+  const text = document.createElement('span');
+  text.className = 'typing-label';
+  text.textContent = 'Preparing a fixed demo reply';
+  const dots = document.createElement('span');
+  dots.className = 'typing-dots';
+  dots.setAttribute('aria-hidden', 'true');
+  dots.innerHTML = '<i></i><i></i><i></i>';
+  bubble.append(text, dots);
+  body.append(meta, bubble);
+  row.append(avatar, body);
+  container.append(row);
+}
+
+function renderMessages() {
+  const conversation = getCurrentConversation();
+  if (!conversation) return;
+  const pending = pendingResponses.get(conversation.id);
+  chatWelcome.hidden = conversation.messages.length > 0 || Boolean(pending);
+  chatMessages.replaceChildren(chatWelcome);
+  conversation.messages.forEach((message) => chatMessages.append(createMessageElement(message).row));
+  if (pending) {
+    if (pending.phase === 'loading') {
+      appendTypingIndicator(chatMessages);
+    } else {
+      const rendered = createMessageElement({
+        id: pending.id,
+        role: 'assistant',
+        content: pending.parts.slice(0, pending.visibleParts).join(''),
+        createdAt: pending.createdAt
+      });
+      rendered.row.classList.add('is-typing');
+      rendered.row.querySelector('.chat-message-actions').remove();
+      pending.contentNode = rendered.content;
+      chatMessages.append(rendered.row);
+    }
+  }
+  window.requestAnimationFrame(() => {
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  });
+}
+
+function updateComposerState() {
+  const busy = Boolean(currentConversationId && pendingResponses.has(currentConversationId));
+  chatInput.disabled = busy;
+  document.querySelector('#send-message').disabled = busy || !chatInput.value.trim();
+  chatInput.placeholder = busy ? 'Demo response in progress…' : 'Message ANVIL AI Demo…';
+}
+
+function renderChat() {
+  if (!getCurrentConversation()) {
+    const now = new Date().toISOString();
+    const fresh = { id: makeId(), title: 'New chat', createdAt: now, updatedAt: now, messages: [] };
+    conversations.unshift(fresh);
+    currentConversationId = fresh.id;
+    transientConversationIds.add(fresh.id);
+  }
+  renderMessages();
+  updateComposerState();
+  renderChatStorageNotice();
+}
+
+function startDemoResponse(conversationId) {
+  const pending = {
+    id: makeId(),
+    phase: 'loading',
+    parts: DEMO_REPLY.split(/(\s+)/),
+    visibleParts: 0,
+    createdAt: new Date().toISOString(),
+    timeoutId: 0,
+    intervalId: 0,
+    contentNode: null
+  };
+  pendingResponses.set(conversationId, pending);
+  renderChat();
+  pending.timeoutId = window.setTimeout(() => {
+    if (pendingResponses.get(conversationId) !== pending) return;
+    pending.phase = 'typing';
+    renderMessages();
+    pending.intervalId = window.setInterval(() => {
+      if (pendingResponses.get(conversationId) !== pending) return;
+      pending.visibleParts = Math.min(pending.parts.length, pending.visibleParts + 1);
+      if (pending.contentNode?.isConnected) {
+        pending.contentNode.textContent = pending.parts.slice(0, pending.visibleParts).join('');
+        if (currentConversationId === conversationId && getRoute() === 'tool-chat') {
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+      }
+      if (pending.visibleParts >= pending.parts.length) {
+        window.clearInterval(pending.intervalId);
+        pendingResponses.delete(conversationId);
+        const conversation = conversations.find((item) => item.id === conversationId);
+        if (conversation) {
+          conversation.messages.push({
+            id: pending.id,
+            role: 'assistant',
+            content: DEMO_REPLY,
+            createdAt: pending.createdAt
+          });
+          conversation.updatedAt = new Date().toISOString();
+          persistChatHistory();
+          renderConversationLists();
+        }
+        if (currentConversationId === conversationId) {
+          renderMessages();
+          updateComposerState();
+          setChatStatus('Demo reply complete. This was fixed text, not an AI-generated response.');
+        }
+      }
+    }, 28);
+  }, 480);
+}
+
+function sendChatMessage(rawValue) {
+  const content = rawValue.trim();
+  if (!content) {
+    setChatStatus('Write a message before sending.');
+    chatInput.focus();
+    return false;
+  }
+  const conversation = getCurrentConversation();
+  if (!conversation || pendingResponses.has(conversation.id)) return false;
+  const message = {
+    id: makeId(),
+    role: 'user',
+    content,
+    createdAt: new Date().toISOString()
+  };
+  conversation.messages.push(message);
+  transientConversationIds.delete(conversation.id);
+  if (conversation.title === 'New chat') {
+    const title = content.replace(/\s+/g, ' ').trim();
+    conversation.title = title.length > 42 ? `${title.slice(0, 39).trimEnd()}…` : title;
+  }
+  conversation.updatedAt = new Date().toISOString();
+  persistChatHistory();
+  renderConversationLists();
+  chatInput.value = '';
+  chatInput.style.height = 'auto';
+  document.querySelector('#composer-count').textContent = '0 / 5000';
+  setChatStatus('Message sent. A clearly labeled demo reply is on the way.');
+  startDemoResponse(conversation.id);
+  return true;
+}
+
+async function copyMessage(id) {
+  const conversation = getCurrentConversation();
+  const message = conversation?.messages.find((item) => item.id === id);
+  if (!message) return;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(message.content);
+    } else {
+      throw new Error('Clipboard API is not available.');
+    }
+    setChatStatus('Message copied to clipboard.');
+  } catch {
+    let copied = false;
+    const temporary = document.createElement('textarea');
+    try {
+      temporary.value = message.content;
+      temporary.setAttribute('readonly', '');
+      temporary.style.position = 'fixed';
+      temporary.style.opacity = '0';
+      document.body.append(temporary);
+      temporary.select();
+      copied = document.execCommand('copy');
+    } catch {
+      copied = false;
+    } finally {
+      temporary.remove();
+    }
+    setChatStatus(copied ? 'Message copied to clipboard.' : 'Copy is unavailable in this browser.');
+  }
+}
+
+function handleHistoryAction(event) {
+  const deleteButton = event.target.closest('button[data-delete-conversation]');
+  if (deleteButton) {
+    deleteConversation(deleteButton.dataset.deleteConversation);
+    return;
+  }
+  const openButton = event.target.closest('button[data-open-conversation]');
+  if (openButton) openConversation(openButton.dataset.openConversation);
+}
+
+function initializeChatHistory() {
+  loadChatHistory();
+  chatHistoryList.addEventListener('click', handleHistoryAction);
+  chatHistoryPage.addEventListener('click', handleHistoryAction);
+  document.querySelector('#new-chat-sidebar').addEventListener('click', () => newConversation());
+  document.querySelector('#new-chat-top').addEventListener('click', () => newConversation());
+  document.querySelector('#new-chat-history').addEventListener('click', () => newConversation());
+  document.querySelector('#clear-chat').addEventListener('click', clearCurrentConversation);
+  document.querySelector('#chat-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    sendChatMessage(chatInput.value);
+  });
+  chatInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      document.querySelector('#chat-form').requestSubmit();
+    }
+  });
+  chatInput.addEventListener('input', () => {
+    chatInput.style.height = 'auto';
+    chatInput.style.height = `${Math.min(chatInput.scrollHeight, 132)}px`;
+    document.querySelector('#composer-count').textContent = `${chatInput.value.length} / 5000`;
+    updateComposerState();
+  });
+  chatMessages.addEventListener('click', (event) => {
+    const copyButton = event.target.closest('button[data-copy-message]');
+    if (copyButton) copyMessage(copyButton.dataset.copyMessage);
+  });
+  chatWelcome.addEventListener('click', (event) => {
+    const promptButton = event.target.closest('button[data-prompt]');
+    if (promptButton) sendChatMessage(promptButton.dataset.prompt);
+  });
+}
+
+initializeChatHistory();
+renderRoute();

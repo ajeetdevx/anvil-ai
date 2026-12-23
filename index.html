@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090a12">
+    <meta name="description" content="ANVIL AI is your all-in-one AI workspace. Explore a focused home for chat, writing, coding, study, and more.">
+    <title>ANVIL AI — Your All-in-One AI Workspace</title>
+    <link rel="icon" href="assets/anvil-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app-main">Skip to content</a>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="ANVIL AI home">
+          <img src="assets/anvil-mark.svg" alt="" width="34" height="34">
+          <span>ANVIL<span class="brand-ai"> AI</span><small>YOUR AI WORKSPACE</small></span>
+        </a>
+        <button class="sidebar-close icon-button" id="sidebar-close" aria-label="Close navigation" type="button"></button>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="primary-nav">
+          <a class="nav-link" href="#home" data-route="home"><span class="nav-icon" data-icon="home"></span>Home</a>
+          <a class="nav-link" href="#dashboard" data-route="dashboard"><span class="nav-icon" data-icon="grid"></span>Dashboard</a>
+          <a class="nav-link" href="#tool-chat" data-route="tool-chat"><span class="nav-icon" data-icon="message"></span>AI Chat<span class="nav-dot"></span></a>
+          <a class="nav-link" href="#tools" data-route="tools"><span class="nav-icon" data-icon="sparkles"></span>AI Tools</a>
+          <a class="nav-link" href="#history" data-route="history"><span class="nav-icon" data-icon="clock"></span>History</a>
+        </nav>
+        <div class="sidebar-divider"></div>
+        <div class="nav-caption">PREFERENCES</div>
+        <nav class="primary-nav">
+          <a class="nav-link" href="#settings" data-route="settings"><span class="nav-icon" data-icon="settings"></span>Settings</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sidebar-promo">
+            <span class="promo-orb"><span data-icon="sparkles"></span></span>
+            <strong>Your ideas, amplified.</strong>
+            <p>A clearer space to think, create, and build.</p>
+            <a href="#tools">Explore the workspace <span aria-hidden="true">↗</span></a>
+          </div>
+          <section class="chat-sidebar-section" aria-label="Recent chats">
+            <div class="chat-sidebar-heading">
+              <span class="nav-caption">RECENT CHATS</span>
+              <button class="icon-button mini-icon-button" id="new-chat-sidebar" type="button" aria-label="Create new chat" title="New chat"></button>
+            </div>
+            <div class="chat-history-list" id="chat-history-list"></div>
+            <a class="chat-history-link" href="#history">View chat history <span aria-hidden="true">→</span></a>
+          </section>
+          <div class="sidebar-foot"><span class="status-pip"></span> Workspace preview <span>PHASE 02</span></div>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="sidebar-scrim"></div>
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-start">
+            <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"></button>
+            <div class="breadcrumbs"><span>Workspace</span><span class="crumb-slash">/</span><strong id="current-page">Home</strong></div>
+          </div>
+          <div class="topbar-actions">
+            <span class="preview-label"><span class="status-pip"></span> PREVIEW</span>
+            <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme"></button>
+            <a class="topbar-avatar" href="#settings" aria-label="Open settings">A</a>
+          </div>
+        </header>
+
+        <main id="app-main">
+          <section class="view landing-view" id="view-home" data-view="home">
+            <div class="landing-nav">
+              <a class="brand brand-compact" href="#home"><img src="assets/anvil-mark.svg" alt="" width="34" height="34"><span>ANVIL<span class="brand-ai"> AI</span></span></a>
+              <nav aria-label="Home navigation">
+                <a href="#features">Features</a><a href="#why-anvil">Why ANVIL</a>
+              </nav>
+              <a href="#dashboard" class="button button-small button-outline">Open workspace <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero">
+              <div class="hero-copy">
+                <div class="eyebrow"><span class="eyebrow-line"></span> YOUR ALL-IN-ONE AI WORKSPACE</div>
+                <h1>Welcome to the<br>future of <span class="gradient-text">AI<span class="hero-period">.</span></span></h1>
+                <p class="hero-description">One thoughtful workspace for every kind of thinking. Bring your ideas, your curiosity, and your next big thing.</p>
+                <div class="hero-actions">
+                  <a href="#dashboard" class="button button-primary">Get started <span aria-hidden="true">→</span></a>
+                  <a href="#tools" class="button button-quiet"><span class="play-icon" aria-hidden="true">▶</span> Explore AI tools</a>
+                </div>
+                <div class="hero-note"><span class="note-check" aria-hidden="true">✓</span> A focused workspace. No account needed for this preview.</div>
+              </div>
+              <div class="hero-art" aria-label="Abstract glowing ANVIL AI workspace illustration" role="img">
+                <div class="art-glow"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+                <div class="art-card art-card-back"><span class="art-mini-icon" data-icon="code"></span><span class="art-lines"><i></i><i></i><i></i></span></div>
+                <div class="art-card art-card-front">
+                  <div class="art-card-head"><span class="art-spark" data-icon="sparkles"></span><span>ANVIL INTELLIGENCE</span><span class="art-live">●</span></div>
+                  <div class="art-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                  <div class="art-card-foot"><span>Ideas in motion</span><span>01 — 07</span></div>
+                </div>
+                <div class="art-chip chip-one"><span data-icon="pen"></span> Create</div>
+                <div class="art-chip chip-two"><span data-icon="code"></span> Build</div>
+                <div class="art-chip chip-three"><span data-icon="book"></span> Learn</div>
+                <div class="art-caption">ONE SPACE. INFINITE DIRECTIONS.</div>
+              </div>
+            </div>
+            <div class="hero-strip"><span>MADE FOR THE WAY YOU THINK</span><i></i><span>CREATE WITH INTENTION</span><i></i><span>ALL YOUR IDEAS, IN ONE PLACE</span></div>
+
+            <section class="landing-section" id="features">
+              <div class="section-heading"><div><div class="eyebrow">YOUR TOOLKIT, REIMAGINED</div><h2>One workspace.<br><span class="muted-heading">Every possibility.</span></h2></div><p>Move naturally between ideas, tasks, and tools—without losing your flow.</p></div>
+              <div class="feature-grid">
+                <article class="feature-card feature-wide"><div class="feature-icon icon-purple" data-icon="sparkles"></div><span class="card-index">01 / THINK</span><h3>Room for every idea</h3><p>From first questions to fully formed plans, find a calmer way to work through it all.</p><div class="feature-visual visual-orbits"><span></span><i></i><b></b></div></article>
+                <article class="feature-card"><div class="feature-icon icon-blue" data-icon="layers"></div><span class="card-index">02 / SWITCH</span><h3>Flow between tools</h3><p>Writing, coding, studying, and creating—all in one considered space.</p><div class="mini-tool-row"><i data-icon="pen"></i><i data-icon="code"></i><i data-icon="book"></i><i data-icon="image"></i></div></article>
+                <article class="feature-card"><div class="feature-icon icon-pink" data-icon="layout"></div><span class="card-index">03 / FOCUS</span><h3>Made to feel simple</h3><p>A clear, focused interface that puts your work—not the noise—front and center.</p><div class="feature-lines"><i></i><i></i><i></i></div></article>
+              </div>
+            </section>
+            <section class="why-section" id="why-anvil">
+              <div class="why-mark"><img src="assets/anvil-mark.svg" alt="" width="48" height="48"><span>ANVIL AI</span></div>
+              <div><div class="eyebrow">A BETTER WAY TO WORK WITH AI</div><h2>Powerful tools.<br><span class="gradient-text">A more human flow.</span></h2><p>ANVIL AI brings the possibilities of AI into one intentional workspace. Explore the foundation today; connected AI experiences are coming in a future phase.</p><a class="text-link" href="#dashboard">Step inside the workspace <span aria-hidden="true">→</span></a></div>
+              <div class="why-points"><div><span>01</span><p><strong>One home for your workflow</strong><small>Switch between focused tools with ease.</small></p></div><div><span>02</span><p><strong>Designed around your focus</strong><small>Less friction between you and the work.</small></p></div><div><span>03</span><p><strong>Built to grow with you</strong><small>A thoughtful foundation for what's next.</small></p></div></div>
+            </section>
+            <footer class="landing-footer"><a class="brand brand-compact" href="#home"><img src="assets/anvil-mark.svg" alt="" width="30" height="30"><span>ANVIL<span class="brand-ai"> AI</span></span></a><span>Your All-in-One AI Workspace</span><span>© <span data-current-year></span> ANVIL AI</span></footer>
+          </section>
+
+          <section class="view workspace-view" id="view-dashboard" data-view="dashboard" hidden>
+            <div class="page-intro dashboard-intro"><div><div class="eyebrow">MONDAY, DECEMBER 23</div><h1>Your ideas start here<span class="gradient-text">.</span></h1><p>A little space to think bigger. What would you like to work on?</p></div><a class="button button-primary" href="#tools">Explore all tools <span aria-hidden="true">→</span></a></div>
+            <div class="dashboard-banner"><div class="banner-star" data-icon="sparkles"></div><div><span class="banner-kicker">WELCOME TO YOUR WORKSPACE</span><h2>Make something meaningful.</h2><p>Your AI toolkit is ready to explore. Choose a starting point below.</p></div><div class="banner-decoration">A<span>.</span></div></div>
+            <div class="content-heading"><div><div class="eyebrow">PICK UP A TOOL</div><h2>Your toolkit</h2></div><a class="text-link" href="#tools">View all tools <span aria-hidden="true">→</span></a></div>
+            <div class="tool-grid dashboard-tools" data-tool-grid="dashboard"></div>
+            <div class="dashboard-bottom">
+              <section class="panel activity-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Recent activity</h2></div><a class="text-link" href="#history">View history <span aria-hidden="true">→</span></a></div><div class="empty-state compact-empty"><span class="empty-icon" data-icon="clock"></span><h3>Your recent work will show up here</h3><p>Start with any tool and your activity will be ready to find again.</p></div></section>
+              <section class="panel quick-panel"><div class="panel-heading"><div><div class="eyebrow">JUMP RIGHT IN</div><h2>Quick access</h2></div></div><div class="quick-links"><a href="#tool-chat"><span class="quick-icon purple" data-icon="message"></span><span><strong>AI Chat</strong><small>Think it through</small></span><b>↗</b></a><a href="#tool-writer"><span class="quick-icon blue" data-icon="pen"></span><span><strong>AI Writer</strong><small>Find the words</small></span><b>↗</b></a><a href="#tool-coding"><span class="quick-icon orange" data-icon="code"></span><span><strong>AI Coding</strong><small>Build something</small></span><b>↗</b></a></div></section>
+            </div>
+          </section>
+
+          <section class="view workspace-view" id="view-tools" data-view="tools" hidden>
+            <div class="page-intro"><div><div class="eyebrow">THE ANVIL TOOLKIT</div><h1>Find your next <span class="gradient-text">starting point.</span></h1><p>Seven focused spaces for the different ways you think, make, and explore.</p></div></div>
+            <div class="tool-filter-row"><span>ALL TOOLS <b>07</b></span><span class="filter-note"><span class="status-pip"></span> AI connections arrive in a future phase</span></div>
+            <div class="tool-grid all-tools" data-tool-grid="all"></div>
+          </section>
+
+          <section class="view workspace-view chat-view" id="view-chat" data-view="chat" hidden>
+            <div class="chat-page-heading">
+              <div class="chat-heading-copy">
+                <div class="eyebrow">YOUR THINKING PARTNER</div>
+                <h1>AI Chat</h1>
+                <p>A private conversation space, saved only in this browser.</p>
+              </div>
+              <div class="chat-heading-actions">
+                <button class="icon-button chat-sidebar-toggle" id="toggle-sidebar" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="Collapse workspace sidebar" title="Collapse workspace sidebar"></button>
+                <span class="demo-mode-badge"><span></span> DEMO MODE</span>
+                <button class="button button-outline chat-header-action" id="new-chat-top" type="button"><span class="action-plus" aria-hidden="true">+</span> New chat</button>
+                <button class="icon-button chat-clear-button" id="clear-chat" type="button" aria-label="Clear conversation" title="Clear conversation"></button>
+              </div>
+            </div>
+            <div class="chat-storage-notice" id="chat-storage-notice" role="status" hidden></div>
+            <div class="chat-panel panel">
+              <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversation messages">
+                <div class="chat-welcome" id="chat-welcome">
+                  <div class="chat-welcome-mark"><img src="assets/anvil-mark.svg" alt="" width="43" height="43"></div>
+                  <span class="demo-mode-badge"><span></span> HONEST DEMO</span>
+                  <h2>Every good idea starts somewhere.</h2>
+                  <p>This chat is in demo mode. Replies are a fixed preview—not generated by an AI model. Real AI integration will arrive in a future phase.</p>
+                  <div class="suggested-prompts" aria-label="Suggested prompts">
+                    <button type="button" data-prompt="Help me think through a new idea">Help me think through an idea <span aria-hidden="true">↗</span></button>
+                    <button type="button" data-prompt="Give me a simple plan to learn something new">Make a learning plan <span aria-hidden="true">↗</span></button>
+                    <button type="button" data-prompt="What are some ways to get started on a creative project?">Start a creative project <span aria-hidden="true">↗</span></button>
+                  </div>
+                </div>
+              </div>
+              <div class="chat-composer-wrap">
+                <div class="chat-live-status" id="chat-live-status" role="status" aria-live="polite"></div>
+                <form class="chat-composer" id="chat-form">
+                  <label class="sr-only" for="chat-input">Write a message</label>
+                  <textarea id="chat-input" name="message" rows="1" maxlength="5000" placeholder="Message ANVIL AI Demo…" autocomplete="off"></textarea>
+                  <div class="composer-controls"><span class="composer-hint">Enter to send <i>·</i> Shift + Enter for a new line</span><span class="composer-count" id="composer-count">0 / 5000</span><button class="send-button" id="send-message" type="submit" aria-label="Send message" title="Send message"></button></div>
+                </form>
+                <p class="chat-disclaimer">Demo mode only. Your messages stay in this browser and are not sent to an AI service.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="view workspace-view" id="view-history" data-view="history" hidden>
+            <div class="page-intro"><div><div class="eyebrow">YOUR WORKSPACE</div><h1>Chat <span class="gradient-text">history.</span></h1><p>Your conversations, saved privately in this browser.</p></div><a href="#tool-chat" class="button button-primary">Open AI Chat <span aria-hidden="true">→</span></a></div>
+            <div class="panel history-panel chat-history-page-panel"><div class="panel-heading"><div><div class="eyebrow">CONVERSATIONS</div><h2>All chats</h2></div><button class="button button-outline history-new-chat" id="new-chat-history" type="button"><span class="action-plus" aria-hidden="true">+</span> New chat</button></div><div class="history-list-page" id="chat-history-page"></div></div>
+          </section>
+
+          <section class="view workspace-view" id="view-settings" data-view="settings" hidden>
+            <div class="page-intro"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Workspace <span class="gradient-text">settings.</span></h1><p>A few small choices to make this space feel like yours.</p></div></div>
+            <div class="settings-layout">
+              <section class="panel settings-panel"><div class="panel-heading"><div><div class="eyebrow">APPEARANCE</div><h2>Theme</h2></div></div><p class="settings-description">Choose the look that feels right for your workspace. Your choice is saved on this device.</p><div class="theme-options"><button class="theme-option" type="button" data-theme-choice="dark"><span class="theme-preview theme-preview-dark"><i></i><i></i><i></i></span><span><strong>Dark</strong><small>Easy on the eyes</small></span><span class="radio-mark"></span></button><button class="theme-option" type="button" data-theme-choice="light"><span class="theme-preview theme-preview-light"><i></i><i></i><i></i></span><span><strong>Light</strong><small>Bright and clear</small></span><span class="radio-mark"></span></button></div></section>
+              <section class="panel settings-panel"><div class="panel-heading"><div><div class="eyebrow">ABOUT THIS PREVIEW</div><h2>ANVIL AI · Phase 2</h2></div></div><p class="settings-description">AI Chat is available in clearly labeled demo mode. Other AI tools remain interface previews and do not send or generate content.</p><a class="text-link" href="#tools">Explore the toolkit <span aria-hidden="true">→</span></a></section>
+            </div>
+          </section>
+
+          <section class="view workspace-view tool-detail-view" id="view-tool" data-view="tool" hidden>
+            <a class="back-link" href="#tools"><span aria-hidden="true">←</span> All tools</a>
+            <div class="tool-detail-header"><div class="tool-detail-icon" id="detail-icon"></div><div><div class="eyebrow">ANVIL AI TOOLKIT</div><h1 id="detail-title">AI Chat</h1><p id="detail-description"></p></div><span class="phase-badge"><span class="status-pip"></span> FUTURE PHASE</span></div>
+            <div class="tool-preview panel"><div class="tool-preview-top"><span class="preview-window-dots"><i></i><i></i><i></i></span><span id="preview-label">AI CHAT</span><span class="preview-top-right">ANVIL AI</span></div><div class="tool-empty"><div class="tool-empty-mark"><img src="assets/anvil-mark.svg" alt="" width="50" height="50"></div><div class="eyebrow">A SPACE FOR WHAT'S NEXT</div><h2>This tool is being forged.</h2><p id="detail-empty-description">AI capabilities will be connected in a future phase. This preview does not generate AI responses or send your content anywhere.</p><a href="#tools" class="button button-outline">Explore other tools <span aria-hidden="true">→</span></a></div><div class="tool-preview-footer"><span><span class="status-pip"></span> INTERFACE PREVIEW</span><span>AI connection not active</span></div></div>
+          </section>
+          <footer class="workspace-footer"><span>ANVIL AI <span class="footer-divider">/</span> YOUR ALL-IN-ONE AI WORKSPACE</span><span>© <span data-current-year></span> ANVIL AI</span></footer>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
